@@ -1,0 +1,61 @@
+name: Website checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SITE_URL: https://bulmar.tech
+      CONTACT_ENABLED: 'false'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.18.1'
+      - name: Activate the pinned package manager
+        run: |
+          corepack enable
+          corepack prepare pnpm@12.24.0 --activate
+      - name: Install frozen dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check formatting
+        run: pnpm format:check
+      - name: Lint
+        run: pnpm lint
+      - name: Check types
+        run: pnpm typecheck
+      - name: Validate bilingual content, assets, and releases
+        run: pnpm content:check
+      - name: Run unit tests
+        run: pnpm test
+      - name: Build the production application
+        run: pnpm build
+      - name: Install Chromium and browser system dependencies
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Test visitor journeys, responsive layouts, and accessibility
+        run: pnpm test:e2e
+      - name: Retain browser reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-results
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
