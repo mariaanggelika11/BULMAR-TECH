@@ -126,12 +126,15 @@
     "guide5": "After installation, revoke the temporary installation permission if you no longer need it.",
     "guideNote": "An existing installation can only be updated by a compatible release signed with the same application key.",
     "detailTitle": "Dana Keluarga on your phone.",
-    "back": "Back to downloads"
+    "back": "Back to downloads",
+    "externalTitle": "Official Dana Keluarga downloads",
+    "externalDescription": "Open the official download page to find the Android application and its release information.",
+    "externalAction": "Download for Android"
   },
   "Contact": {
     "eyebrow": "Let’s find the right starting point",
     "title": "What are you\nworking on?",
-    "intro": "Have a question about a Bulmar Tech product? Choose the application you use or send a message when contact is available.",
+    "intro": "Have a question about a Bulmar Tech product? Contact us on WhatsApp or explore the application you use.",
     "disabledTitle": "Looking for product help?",
     "disabledText": "Messaging is not currently available through this website. Open the relevant application to find the help options offered there.",
     "emailTitle": "Write to us",
@@ -154,7 +157,9 @@
     "requiredEmail": "Enter a valid email address (up to 254 characters).",
     "requiredMessage": "Write between 20 and 5,000 characters.",
     "requiredProduct": "Choose a product or general enquiry.",
-    "website": "Leave this field empty"
+    "website": "Leave this field empty",
+    "whatsappTitle": "Let’s talk on WhatsApp.",
+    "whatsappDescription": "Ask about our products, share your needs, or get help choosing the right application."
   },
   "Footer": {
     "tagline": "Software for the work you do.\nAnd the life you build.",

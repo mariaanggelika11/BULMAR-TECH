@@ -126,12 +126,15 @@
     "guide5": "Cabut izin pemasangan sementara setelah selesai jika tidak diperlukan lagi.",
     "guideNote": "Aplikasi yang sudah terpasang hanya dapat diperbarui dengan release kompatibel yang ditandatangani kunci aplikasi yang sama.",
     "detailTitle": "Dana Keluarga di ponsel Anda.",
-    "back": "Kembali ke unduhan"
+    "back": "Kembali ke unduhan",
+    "externalTitle": "Unduhan resmi Dana Keluarga",
+    "externalDescription": "Buka halaman unduhan resmi untuk mendapatkan aplikasi Android dan informasi release-nya.",
+    "externalAction": "Unduh untuk Android"
   },
   "Contact": {
     "eyebrow": "Temukan titik awal yang tepat",
     "title": "Apa yang sedang\nAnda kerjakan?",
-    "intro": "Ada pertanyaan tentang produk Bulmar Tech? Pilih aplikasi yang Anda gunakan atau kirim pesan ketika kanal kontak tersedia.",
+    "intro": "Ada pertanyaan tentang produk Bulmar Tech? Hubungi kami lewat WhatsApp atau jelajahi aplikasi yang Anda gunakan.",
     "disabledTitle": "Mencari bantuan produk?",
     "disabledText": "Pengiriman pesan melalui website ini belum tersedia. Buka aplikasi terkait untuk menemukan pilihan bantuan yang disediakan di sana.",
     "emailTitle": "Kirim email kepada kami",
@@ -154,7 +157,9 @@
     "requiredEmail": "Masukkan alamat email valid, maksimal 254 karakter.",
     "requiredMessage": "Tulis pesan dengan 20–5.000 karakter.",
     "requiredProduct": "Pilih produk atau pertanyaan umum.",
-    "website": "Biarkan kolom ini kosong"
+    "website": "Biarkan kolom ini kosong",
+    "whatsappTitle": "Hubungi kami lewat WhatsApp.",
+    "whatsappDescription": "Tanyakan produk kami, ceritakan kebutuhan Anda, atau minta bantuan memilih aplikasi yang sesuai."
   },
   "Footer": {
     "tagline": "Untuk pekerjaan yang Anda jalani.\nDan hidup yang Anda bangun.",

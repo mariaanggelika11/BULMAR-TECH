@@ -2,6 +2,7 @@ import { getTranslations, getLocale } from 'next-intl/server';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { products } from '@/content/products';
+import { whatsappContact } from '@/content/company/contact';
 export async function Footer() {
   const locale = await getLocale();
   const t = await getTranslations('Footer');
@@ -39,6 +40,13 @@ export async function Footer() {
               {n('contact')}
               <ArrowUpRight size={13} />
             </Link>
+            <a
+              href={whatsappContact.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
           </div>
           <div className="footer-column">
             <span className="eyebrow">{t('legal')}</span>

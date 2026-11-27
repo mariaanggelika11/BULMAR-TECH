@@ -47,3 +47,9 @@ Visual review covered hierarchy, responsive heading sizes, reading width, spacin
 ## Review locally
 
 From the project root, `pnpm dev` starts development preview. To review the verified production path, run `pnpm build` followed by `pnpm start`, then open `http://localhost:3000/en` or `/id`. The start helper copies the static assets into the standalone output before launching it; Docker already performs that copy during packaging. Contact and product content work without any external application being reachable.
+
+## Follow-up: contact and download links
+
+The owner subsequently supplied WhatsApp `083191087290` (`https://wa.me/6283191087290`) and the Dana Keluarga distribution page `https://getdanakeluarga.bulmar.tech/`. These replace the initial lack of an approved public contact/distribution destination described above. Both languages now offer WhatsApp in the contact page/footer and the official distribution link on both download pages and the Dana Keluarga detail page. Email delivery remains disabled; the internal APK record remains draft.
+
+Follow-up checks: production build, ESLint, strict TypeScript, formatting, content validation, and the two targeted bilingual contact/download browser journeys passed. This is a focused follow-up, not a claim that the entire original 42-test suite was rerun. The preview remains running at `http://localhost:3000`.

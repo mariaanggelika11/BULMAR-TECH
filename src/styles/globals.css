@@ -2045,6 +2045,18 @@ ol {
 .contact-unavailable .button {
   margin-top: 25px;
 }
+.whatsapp-contact {
+  margin-bottom: 28px;
+}
+.whatsapp-contact .button {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.whatsapp-contact .text-link {
+  display: flex;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
 .contact-products > .eyebrow {
   display: block;
   margin-bottom: 17px;
@@ -3998,7 +4010,7 @@ ol {
   padding: 40px 30px;
 }
 .download-aside > .mono {
-  color: #157c78;
+  color: #106963;
 }
 .download-aside h3 {
   font-size: 30px;

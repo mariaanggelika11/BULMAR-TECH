@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { ArrowUpRight, Mail, MessageSquare } from 'lucide-react';
+import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
 import { getContactConfig } from '@/lib/server/env';
 import { ContactForm } from '@/components/contact/contact-form';
 import { products } from '@/content/products';
@@ -7,6 +7,7 @@ import { ProductSymbol } from '@/components/products/product-symbol';
 import { pageMetadata } from '@/lib/seo';
 import { contactProductIds } from '@/lib/schemas/contact';
 import type { Locale } from '@/i18n/routing';
+import { whatsappContact } from '@/content/company/contact';
 export const dynamic = 'force-dynamic';
 export async function generateMetadata({
   params,
@@ -45,26 +46,31 @@ export default async function ContactPage({
       </div>
       <div className="contact-layout">
         <div className="contact-main">
-          {config.enabled ? (
+          <div className="contact-unavailable whatsapp-contact">
+            <MessageCircle size={32} strokeWidth={1.5} aria-hidden="true" />
+            <h2>{t('whatsappTitle')}</h2>
+            <p>{t('whatsappDescription')}</p>
+            <a
+              className="button button-primary"
+              href={whatsappContact.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp <span>{whatsappContact.displayNumber}</span>
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+            {config.publicEmail && (
+              <a className="text-link" href={`mailto:${config.publicEmail}`}>
+                <Mail size={18} aria-hidden="true" />
+                {config.publicEmail}
+              </a>
+            )}
+          </div>
+          {config.enabled && (
             <ContactForm
               options={products.map((p) => ({ id: p.id, name: p.name }))}
               initialProduct={initialProduct}
             />
-          ) : (
-            <div className="contact-unavailable">
-              <MessageSquare size={32} strokeWidth={1.5} />
-              <h2>{t('disabledTitle')}</h2>
-              <p>{t('disabledText')}</p>
-              {config.publicEmail && (
-                <a
-                  className="button button-primary"
-                  href={`mailto:${config.publicEmail}`}
-                >
-                  <Mail size={18} />
-                  {config.publicEmail}
-                </a>
-              )}
-            </div>
           )}
         </div>
         <aside className="contact-products">

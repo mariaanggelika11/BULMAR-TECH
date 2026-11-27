@@ -220,16 +220,26 @@ for (const slug of ['mirth-connect', 'scan-driver-license', 'sainora']) {
   });
 }
 
-test('download pages never offer an unverified APK', async ({ page }) => {
+test('Dana Keluarga download links open the official distribution page without offering an unverified APK', async ({
+  page,
+}) => {
   for (const locale of ['en', 'id']) {
     for (const path of [
       `/${locale}/downloads`,
       `/${locale}/downloads/dana-keluarga`,
+      `/${locale}/products/dana-keluarga`,
     ]) {
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
       await expect(page.locator('a[href$=".apk"]')).toHaveCount(0);
       await expect(page.locator('a[download]')).toHaveCount(0);
+      const downloadLink = page
+        .locator('main a[href="https://getdanakeluarga.bulmar.tech/"]')
+        .first();
+      await expect(downloadLink).toBeVisible();
+      await expect(downloadLink).toHaveAttribute('target', '_blank');
+      await expect(downloadLink).toHaveAttribute('rel', /noopener/);
+      await expect(downloadLink).toHaveAttribute('rel', /noreferrer/);
       await expect(
         page
           .locator('main a[href="https://danakeluarga.bulmar.tech/"]')
@@ -239,13 +249,24 @@ test('download pages never offer an unverified APK', async ({ page }) => {
   }
 });
 
-test('contact defaults to an honest unavailable state without an active form', async ({
+test('contact offers the official WhatsApp number while the email form remains disabled', async ({
   page,
   request,
 }) => {
-  await page.goto('/en/contact');
-  await expect(page.locator('main form')).toHaveCount(0);
-  await expect(page.locator('main input[type="email"]')).toHaveCount(0);
+  for (const locale of ['en', 'id']) {
+    await page.goto(`/${locale}/contact`);
+    await expect(page.locator('main form')).toHaveCount(0);
+    await expect(page.locator('main input[type="email"]')).toHaveCount(0);
+    const whatsapp = page
+      .locator('main a[href="https://wa.me/6283191087290"]')
+      .first();
+    await expect(whatsapp).toBeVisible();
+    await expect(whatsapp).toContainText('083191087290');
+    await expect(whatsapp).toHaveAccessibleName(/WhatsApp/);
+    await expect(whatsapp).toHaveAttribute('target', '_blank');
+    await expect(whatsapp).toHaveAttribute('rel', /noopener/);
+    await expect(whatsapp).toHaveAttribute('rel', /noreferrer/);
+  }
   const result = await request.post('/api/contact', {
     headers: { Origin: 'https://bulmar.tech' },
     data: {

@@ -44,6 +44,7 @@ export const privacyPolicy: Record<Locale, Policy> = {
         paragraphs: [
           'When messaging is available, the contact form asks for your name, email address, product or topic, and message. These details are used to respond to your enquiry. Do not submit passwords, identity documents, or financial records.',
           'The form validates your input and uses a hidden spam-check field. The server also checks request origin, limits request size, and works with the reverse proxy’s request limits. These checks help manage inappropriate or excessive submissions.',
+          'If you choose the WhatsApp contact link, your conversation takes place in WhatsApp, separately from this website. This website does not receive or store WhatsApp conversations.',
           'An accepted enquiry is passed to the configured email service as a plain-text email. Your validated email address is used as the reply address. This website does not keep enquiries in its own database; a copy may remain in the receiving mailbox and email-service systems according to their configuration.',
           'Messaging is shown only when the service is available. If it is unavailable, you can use an official contact option displayed on the contact page, if one is listed. There is no automatic retry after a delivery timeout.',
         ],
@@ -53,6 +54,7 @@ export const privacyPolicy: Record<Locale, Policy> = {
         title: '4. Downloads and external applications',
         paragraphs: [
           'Following a product link opens the separate application. The information you provide there is handled by that application, rather than by this product website.',
+          'The Dana Keluarga download link opens its separate official download website. Release information and file downloads are provided there.',
           'If an Android release is offered, downloading it creates an ordinary file request to the release server. This website does not treat a download request as proof of installation or completed use.',
         ],
       },
@@ -104,6 +106,7 @@ export const privacyPolicy: Record<Locale, Policy> = {
         paragraphs: [
           'Saat pengiriman pesan tersedia, formulir meminta nama, alamat email, produk atau topik, dan pesan Anda. Informasi ini digunakan untuk menanggapi pertanyaan. Jangan kirim kata sandi, dokumen identitas, atau catatan keuangan.',
           'Formulir memvalidasi input dan memakai kolom tersembunyi untuk pemeriksaan spam. Server juga memeriksa origin request, membatasi ukuran request, dan bekerja bersama pembatasan request pada reverse proxy. Pemeriksaan ini membantu menangani pengiriman yang tidak sesuai atau berlebihan.',
+          'Jika Anda memilih tautan kontak WhatsApp, percakapan berlangsung di WhatsApp, terpisah dari website ini. Website ini tidak menerima atau menyimpan percakapan WhatsApp.',
           'Pertanyaan yang diterima diteruskan ke layanan email yang dikonfigurasi sebagai email teks biasa. Alamat email Anda yang telah divalidasi digunakan sebagai alamat balasan. Website tidak menyimpan pertanyaan dalam database sendiri; salinan dapat berada di kotak email penerima dan sistem layanan email sesuai konfigurasinya.',
           'Pengiriman pesan hanya ditampilkan ketika layanan tersedia. Jika belum tersedia, Anda dapat menggunakan pilihan kontak resmi yang tercantum pada halaman kontak, jika ada. Tidak ada pengiriman ulang otomatis setelah batas waktu pengiriman habis.',
         ],
@@ -113,6 +116,7 @@ export const privacyPolicy: Record<Locale, Policy> = {
         title: '4. Unduhan dan aplikasi eksternal',
         paragraphs: [
           'Tautan produk membuka aplikasi yang terpisah. Informasi yang diberikan di sana ditangani oleh aplikasi tersebut, bukan website produk ini.',
+          'Tautan unduhan Dana Keluarga membuka website unduhan resmi yang terpisah. Informasi release dan pengunduhan berkas disediakan di sana.',
           'Jika release Android ditawarkan, pengunduhan menghasilkan request berkas biasa ke server distribusi. Website tidak menganggap request unduhan sebagai bukti pemasangan atau penggunaan yang selesai.',
         ],
       },

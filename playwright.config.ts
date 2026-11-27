@@ -33,7 +33,7 @@ export default defineConfig({
       ? []
       : [
           {
-            command: 'corepack pnpm start',
+            command: 'npm run start',
             url: baseURL,
             reuseExistingServer: !process.env.CI,
             timeout: 120_000,
@@ -44,7 +44,7 @@ export default defineConfig({
       ? []
       : [
           {
-            command: 'corepack pnpm start --port 3001',
+            command: 'npm run start -- --port 3001',
             url: contactURL,
             reuseExistingServer: !process.env.CI,
             timeout: 120_000,

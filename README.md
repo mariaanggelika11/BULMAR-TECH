@@ -1,23 +1,33 @@
-# Bulmar Tech website
+# BULMAR-TECH
 
 An independent, bilingual Next.js website for Bulmar Tech and its six existing applications. The public site introduces each product and links to its original address. It does not share product accounts, databases, authentication, or operational data.
 
 ## Run locally
 
-From the original workspace:
+Start the built website from the repository root:
 
 ```sh
-cd bulmar-tech-website
+npm run start
+```
+
+On macOS, double-click `RUN.command` to run the same command. The launcher installs frozen dependencies and builds the production application only if they are missing. Keep its Terminal window open while using the website; press Ctrl+C to stop it.
+
+For a fresh checkout, install the pinned dependencies and build once:
+
+```sh
+git clone --branch development https://github.com/mariaanggelika11/BULMAR-TECH.git
+cd BULMAR-TECH
 corepack enable
 corepack prepare pnpm@12.24.0 --activate
 pnpm install --frozen-lockfile
 cp .env.example .env.local
-pnpm dev
+npm run build
+npm run start
 ```
 
 Use Node.js **24.18.1** (also recorded in `.nvmrc`). Open [http://localhost:3000/en](http://localhost:3000/en) or [http://localhost:3000/id](http://localhost:3000/id). `/` always resolves to `/en`. Locale selection preserves the current page.
 
-The website works without credentials. Contact delivery is disabled by default; no active form or invented contact address is shown. The signed Dana Keluarga Android artifact has an internal release record, but the download stays unavailable until its persistent public distribution file is verified and the release is published. The web application remains linked.
+The website works without credentials. Email delivery is disabled by default; the contact page offers the owner-provided WhatsApp number 083191087290. Dana Keluarga download buttons open https://getdanakeluarga.bulmar.tech/. The internal signed-APK record remains draft and does not enable direct APK hosting on this website. The original web application remains linked.
 
 ## Exact baseline
 
@@ -32,7 +42,7 @@ The website works without credentials. Contact delivery is disabled by default; 
 | next-intl                          | 4.16.2            |
 | Zod                                | 4.6.7             |
 
-All direct dependencies are exact pins in `package.json`, with one `pnpm-lock.yaml`. Do not introduce another package manager, bypass peer dependency checks, or regenerate the lockfile with a different pnpm version. The fonts are local Manrope Variable and IBM Plex Mono; licenses are in `public/fonts/`.
+All direct dependencies are exact pins in `package.json`, with one `pnpm-lock.yaml`. Dependency installation uses the pinned pnpm version; `npm run` invokes the existing scripts without installing packages or generating another lockfile. Do not bypass peer dependency checks or regenerate the lockfile with a different pnpm version. The fonts are local Manrope Variable and IBM Plex Mono; licenses are in `public/fonts/`.
 
 ## Checks and production build
 
@@ -49,7 +59,7 @@ pnpm test:e2e
 
 Browser tests use the built application, cover the six product journeys in both languages, keyboard navigation, locale switching, disabled contact/download states, and invalid routes. They inspect layouts at 360, 390, 768, 1024, and 1440 px and run automated axe accessibility checks. Screenshots and the HTML test report are written to ignored `test-results/` and `playwright-report/`. Automated accessibility checks complement visual and keyboard review; they do not establish complete compliance.
 
-`pnpm build` also runs content validation and creates Next.js standalone output. For a direct local production preview, run `pnpm start` after building. Changing `SITE_URL` requires rebuilding the static metadata and matching the runtime contact origin.
+`npm run build` also runs content validation and creates Next.js standalone output. Run `npm run start` after building. Use `npm run dev` when you need automatic source reloads during development. Changing `SITE_URL` requires rebuilding the static metadata and matching the runtime contact origin.
 
 ## Source map
 

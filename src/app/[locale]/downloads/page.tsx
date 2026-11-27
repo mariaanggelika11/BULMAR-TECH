@@ -1,16 +1,10 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Download,
-  Globe,
-  Smartphone,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Globe, Smartphone } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/seo';
 import { products } from '@/content/products';
-import { getPublishedRelease, releaseSchema } from '@/content/releases';
+import { danaKeluargaDownloadUrl } from '@/content/releases/distribution';
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -31,8 +25,6 @@ export default async function DownloadsPage({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Downloads' });
   const common = await getTranslations({ locale, namespace: 'Common' });
-  const published = getPublishedRelease('dana-keluarga');
-  const release = published ? releaseSchema.parse(published) : undefined;
 
   return (
     <>
@@ -49,43 +41,20 @@ export default async function DownloadsPage({ params }: Props) {
             <p className="eyebrow">Android</p>
             <h2>{t('android')}</h2>
             <p>{t('androidText')}</p>
-            {release?.downloadUrl ? (
-              <>
-                <dl className="release-details">
-                  <div>
-                    <dt>{locale === 'id' ? 'Versi' : 'Version'}</dt>
-                    <dd>{release.version}</dd>
-                  </div>
-                  <div>
-                    <dt>{locale === 'id' ? 'Persyaratan' : 'Requirements'}</dt>
-                    <dd>{release.minAndroid}</dd>
-                  </div>
-                  <div>
-                    <dt>{locale === 'id' ? 'Ukuran berkas' : 'File size'}</dt>
-                    <dd>
-                      {new Intl.NumberFormat(locale).format(release.sizeBytes)}{' '}
-                      {locale === 'id' ? 'byte' : 'bytes'}
-                    </dd>
-                  </div>
-                </dl>
-                <a
-                  className="button button-primary"
-                  href={release.downloadUrl}
-                  download
-                >
-                  {common('download')}
-                  <Download size={18} />
-                </a>
-              </>
-            ) : (
-              <div className="download-state">
-                <p>
-                  <strong>{t('unavailable')}</strong>
-                </p>
-                <p className="muted">{t('unavailableNote')}</p>
-              </div>
-            )}
+            <div className="download-state">
+              <h3>{t('externalTitle')}</h3>
+              <p className="muted">{t('externalDescription')}</p>
+            </div>
             <div className="download-actions">
+              <a
+                className="button button-primary"
+                href={danaKeluargaDownloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('externalAction')}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
               <a
                 className="button button-secondary"
                 href="https://danakeluarga.bulmar.tech/"

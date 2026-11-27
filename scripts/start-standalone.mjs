@@ -6,7 +6,7 @@ const standalone = resolve('.next/standalone');
 const entrypoint = resolve(standalone, 'server.js');
 if (!existsSync(entrypoint)) {
   console.error(
-    'Build the production website with pnpm build before starting it.',
+    'Build the production website with npm run build before starting it.',
   );
   process.exit(1);
 }

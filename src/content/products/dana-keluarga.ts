@@ -87,7 +87,7 @@ export const danaKeluarga: Product = {
         'Dana Keluarga is a record-management application. It is not a bank, digital wallet, or external credit provider.',
         'Bank transfers are performed outside the application. Reporting a transfer does not automatically confirm receipt.',
         'Visible information and approval actions depend on family membership and assigned permissions.',
-        'Android downloads are offered only when a verified release file is available through this website’s distribution channel.',
+        'Android release files and their current version information are provided on the official Dana Keluarga download page.',
       ],
       faqs: [
         {
@@ -108,7 +108,7 @@ export const danaKeluarga: Product = {
         {
           question: 'Where can I find the Android application?',
           answer:
-            'Visit the Dana Keluarga downloads page for release availability and installation information. You can continue to use the web application.',
+            'Use the Android download link to open getdanakeluarga.bulmar.tech, the official Dana Keluarga download page. You can also continue to use the web application.',
         },
       ],
       seo: {
@@ -190,7 +190,7 @@ export const danaKeluarga: Product = {
         'Dana Keluarga adalah aplikasi pengelolaan catatan. Aplikasi ini bukan bank, dompet digital, atau penyedia kredit eksternal.',
         'Transfer bank dilakukan di luar aplikasi. Pelaporan transfer tidak otomatis mengonfirmasi dana diterima.',
         'Informasi yang terlihat dan tindakan persetujuan mengikuti keanggotaan keluarga serta hak akses.',
-        'Unduhan Android hanya ditawarkan ketika berkas release terverifikasi tersedia melalui kanal distribusi website ini.',
+        'Berkas release Android dan informasi versi terbarunya disediakan pada halaman unduhan resmi Dana Keluarga.',
       ],
       faqs: [
         {
@@ -211,7 +211,7 @@ export const danaKeluarga: Product = {
         {
           question: 'Di mana aplikasi Android bisa ditemukan?',
           answer:
-            'Kunjungi halaman unduhan Dana Keluarga untuk informasi ketersediaan release dan instalasi. Aplikasi web tetap dapat digunakan.',
+            'Gunakan tautan unduhan Android untuk membuka getdanakeluarga.bulmar.tech, halaman unduhan resmi Dana Keluarga. Aplikasi web juga tetap dapat digunakan.',
         },
       ],
       seo: {

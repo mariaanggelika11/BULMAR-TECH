@@ -12,6 +12,7 @@ import { Breadcrumb } from '@/components/layout/breadcrumb';
 import { pageMetadata, siteUrl } from '@/lib/seo';
 import { StructuredData } from '@/components/structured-data';
 import type { Locale } from '@/i18n/routing';
+import { danaKeluargaDownloadUrl } from '@/content/releases/distribution';
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 export function generateStaticParams() {
   return products
@@ -114,10 +115,15 @@ export default async function ProductPage({ params }: Props) {
                 <ArrowUpRight size={18} />
               </a>
               {p.id === 'dana-keluarga' ? (
-                <Link href="/downloads/dana-keluarga" className="text-link">
-                  {n('downloads')}
-                  <ArrowRight size={17} />
-                </Link>
+                <a
+                  href={danaKeluargaDownloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link"
+                >
+                  {c('download')}
+                  <ArrowUpRight size={17} />
+                </a>
               ) : (
                 <a className="text-link" href="#workflow">
                   {c('workflow')}

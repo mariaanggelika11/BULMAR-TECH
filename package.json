@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
-    "build": "pnpm content:check && next build",
+    "build": "node --import tsx scripts/check-content.ts && next build",
     "start": "node scripts/start-standalone.mjs",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",

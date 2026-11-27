@@ -114,3 +114,7 @@ The user-supplied brand and six-product scope are the basis of company content. 
 ## Refresh procedure
 
 Recheck the relevant source before adding a capability or changing product state. Recheck the actual release file before publishing Android metadata. Keep operational state separate from editorial publication and URL checks. Edit both languages together, validate content, review images for sensitive data, then rebuild and deploy the website snapshot.
+
+## Owner-approved contact and external distribution update
+
+The owner supplied WhatsApp **083191087290** (click-to-chat `https://wa.me/6283191087290`) and the official Dana Keluarga download page **https://getdanakeluarga.bulmar.tech/**. These links are authorized for publication and now appear in both languages. Opening WhatsApp does not send a message automatically. The external download page is used directly; the local APK record remains draft. The web research tool could not open the new distribution URL, which does not establish an outage. No direct APK path, release availability, or remote file metadata was inferred from the URL.

@@ -38,7 +38,11 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   const messages = await getMessages();
   return (
-    <html lang={locale} className={`${manrope.variable} ${mono.variable}`}>
+    <html
+      lang={locale}
+      data-scroll-behavior="smooth"
+      className={`${manrope.variable} ${mono.variable}`}
+    >
       <body id="top">
         <StructuredData
           data={{

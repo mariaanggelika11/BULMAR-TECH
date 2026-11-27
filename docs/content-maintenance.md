@@ -20,6 +20,8 @@ Prefer optimized WebP for screenshots and existing vectors for logos. Preserve s
 
 ## Manage Android metadata and files
 
+The current download buttons use the owner-approved external page `https://getdanakeluarga.bulmar.tech/`, configured in `src/content/releases/distribution.ts`. Manage its public releases on that separate site. The local APK metadata and Nginx instructions below are retained for future direct hosting; editing that metadata does not change the current external download buttons.
+
 `src/content/releases/index.ts` contains release metadata and the release schema. It does not contain an APK. A draft entry can record a locally checked artifact without offering a public download. The current Dana Keluarga record stays draft with `downloadUrl: null` because persistent public distribution has not been provisioned.
 
 Before publishing a release:
